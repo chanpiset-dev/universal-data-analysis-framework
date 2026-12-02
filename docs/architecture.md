@@ -1,35 +1,55 @@
-# Framework architecture — v0.2 draft
+# 基本設計 v0.3（レビュー前）
 
-## Purpose and scope
-Support defensible analysis from problem formulation to evidence and decisions. Applicable to descriptive, diagnostic, predictive and causal questions. Not a substitute for domain expertise; not every analysis needs every method.
+## 1. 目的と適用範囲
+分析とは、明示した問いに対し、データと仮定に基づく証拠を構築し、主張の範囲と不確実性を明示する過程である。意思決定が必要な場合は、その証拠を行動の選択につなげる。探索や学術的理解を目的とする分析にも適用する。
+特定業界、モデル、データ形式、プログラミング言語に依存しない。専門知識や法的・倫理的判断の代替ではない。
 
-## Lifecycle
-| Phase | Required output | Exit criterion |
+## 2. 分析目的と推論の境界
+| 種類 | 問い | 必要な設計 | 主張の限界 |
+|---|---|---|---|
+| 記述・比較 | 何が起きたか | 対象・測定・集計の定義 | 観測外への一般化には追加仮定 |
+| 診断・探索 | 何と関連するか | 層別、分解、代替説明 | 関連は因果ではない |
+| 予測・評価 | 未観測結果をどれだけ予測できるか | 情報利用時点、検証分割、損失 | 将来性能は分布変化に依存 |
+| 因果・施策評価 | 介入によって何が変わるか | 介入・比較条件、識別仮定 | 仮定が満たされない場合は因果主張不可 |
+複数目的を併用できるが、問いごとに推論の種類を記録する。
+
+## 3. 9段階のライフサイクル
+| 段階 | 入力 | 出力 | 完了条件 |
+|---|---|---|---|
+| 01 課題・判断の定義 | 背景、制約 | 課題定義書 | 目的、利用者、判断事項（該当時）が明確 |
+| 02 問い・仮説 | 課題定義 | 問い・仮説台帳 | 問いが回答可能で、必要な仮説が明示 |
+| 03 分析設計 | 問い、利用可能な情報 | 分析計画 | 母集団、分析単位、推定対象、比較、指標、判断基準を定義 |
+| 04 データ検証 | 計画、データ | 品質監査 | 出所、欠測、重複、選択、時間整合性、比較可能性を確認 |
+| 05 基本分析 | 適格データ、計画 | 基本結果 | 主要な問いに回答、または回答不能理由を記録 |
+| 06 診断分析 | 基本結果 | 診断結果・追加仮説 | 異質性、異常、分解、代替説明を必要に応じ検討 |
+| 07 追加分析・検証 | 仮説、結果 | 検証証拠 | 感度、頑健性、独立確認の可否と限界を記録 |
+| 08 統合・判断 | 全証拠 | 結論・判断報告 | 主張と証拠の対応、限界、トレードオフを明示 |
+| 09 行動・監視 | 判断 | 行動計画 | 必要に応じ担当、期限、再評価条件を定義 |
+
+段階は反復可能。不要な段階は理由付きで適用外とする。データ検証で設計が成立しなければ03へ戻る。診断で新仮説が生じれば02・03へ戻る。元の計画と結果を保存し、事後変更の理由を記録する。探索・確認・感度分析を区別し、探索で得た仮説を同じデータだけで独立確認したと扱わない。
+
+## 4. 5層の責務と依存関係
+| 層 | 責務 | 依存先 |
 |---|---|---|
-| 01 Problem & Decision Definition | Problem statement | Objective, intended use and stakeholders identified |
-| 02 Research Questions & Hypotheses | Question register | Answerable questions; hypotheses where appropriate |
-| 03 Analysis Design | Protocol | Population, estimand, comparison, metrics, uncertainty and decision criteria specified |
-| 04 Data Validation | Data audit | Quality, provenance, missingness, selection and comparability assessed |
-| 05 Primary Analysis | Primary results | Planned questions answered or limitations documented |
-| 06 Diagnostic Analysis | Diagnostic findings | Heterogeneity, anomalies and plausible explanations examined where relevant |
-| 07 Additional Analysis & Validation | Validation evidence | Sensitivity, alternative explanations and independent confirmation where feasible |
-| 08 Synthesis & Decision | Decision report | Claims linked to evidence, uncertainty and trade-offs |
-| 09 Action & Monitoring | Action plan | Ownership, follow-up and monitoring defined where applicable |
+| 基礎 | 測定、推定対象、確率、比較、不確実性の定義 | なし |
+| ライフサイクル | 段階、入出力、完了条件、反復 | 基礎 |
+| 手法 | 集計、推定、分解、可視化、検証の選択規則 | 基礎、ライフサイクル |
+| 専門モジュール | 予測、実験、診断、監視の固有要件 | 基礎、ライフサイクル、手法 |
+| 実務ツール | テンプレート、チェックリスト、合成事例 | 必要な上記各層 |
 
-Iterate when necessary; preserve original protocols and results. Label exploratory, confirmatory and sensitivity analyses separately. Phases may be marked not applicable with reasons.
+専門モジュールは共通原則を変更せず、固有の制約を追加する。実務ツールは方法論の定義元ではない。
 
-## Five layers
-1. Foundations: mathematical and statistical principles.
-2. Lifecycle: standard process and phase gates.
-3. Methods: measurement, estimation, comparison, visualization and validation.
-4. Modules: forecasting, experimentation, diagnostic analysis and monitoring.
-5. Toolkit: templates, checklists and synthetic case studies.
+## 5. 数学的・論理的原則
+- 推定対象（estimand）と推定量（estimator）、観測値を区別する。
+- 比較対象、測定尺度、期間、母集団、重みを明示する。条件変更による差と対象そのものの変化を区別する。
+- 指標の定義域、単位、方向、ゼロ分母、欠測処理、集計粒度を定義する。
+- 同一単位の比較可能な損失を L_A(i), L_B(i) とすると、改善量 d(i)=L_A(i)-L_B(i)。非負の共通重み w(i) の総和が正なら加重平均改善量は Σw(i)d(i)/Σw(i)。非加法的な指標に無条件で適用しない。
+- 不確実性の扱いは推定対象、標本設計、依存構造に合わせる。記述的な全数集計に一律に検定を要求しない。
+- 観察、解釈、結論、判断を区別する。統計的差と実務上の重要性を混同しない。
 
-## Cross-cutting principles
-Mathematical rigor, reproducibility, evidence traceability, scientific visualization, critical review, communication, privacy and ethical use.
+## 6. 横断的品質要件
+数学的厳密性、再現性、証拠追跡性、科学的可視化、批判的レビュー、伝達、プライバシー、倫理。図表には対象、単位、条件、集計方法を明示し、主張と根拠を対応付ける。
+判断基準は可能な限り結果を見る前に設定する。未達や不明は隠さず、追加検証・保留・適用外の理由を残す。
 
-## Inferential boundaries
-Separate observations, interpretations, conclusions and decisions. Association is not causation. Define target population and estimand before selecting methods. Distinguish measurement changes from changes in the underlying phenomenon. Record assumptions, exclusions and uncertainty.
-
-## Status
-Draft architecture only. Detailed mathematical specifications and acceptance tests remain pending.
+## 7. 状態と残課題
+本書は設計案。数学的基礎の完全な定式化、各段階の詳細な方法選択、参考文献の検証、異分野の事例による適用確認、独立レビューは後続フェーズで実施する。
