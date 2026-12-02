@@ -1,11 +1,13 @@
-# Universal Data Analysis Framework (UDAF)
+# 汎用データ分析フレームワーク（UDAF）
 
-*From questions to evidence, from evidence to decisions.*
+**問いから証拠へ、証拠から意思決定へ。**
 
-A domain-agnostic framework for rigorous, reproducible, decision-oriented data analysis.
+業界・データ・モデル・使用技術に依存しない、厳密で再現可能な意思決定志向の分析方法論を構築するプロジェクトです。
 
-Status: early methodology design. No implementation or validated standard is claimed.
+## 対象
+記述・比較分析、要因探索、予測評価、施策効果検証、監視・診断など。共通原則と専門手法、実務テンプレートを分離します。
 
-The framework separates universal analysis principles from specialized methods and practical templates. It is independent of any particular industry, dataset, model or software stack.
+## 開発方針
+設計 → 批判的レビュー → 承認 → 実装の順で進めます。正式文書は日本語とし、専門用語は必要に応じ英語を併記します。機密データや顧客固有の資料は公開しません。
 
-Development proceeds through design, critical review, approval and implementation. Do not publish confidential data or client-specific materials. Licensing remains undecided.
+現在は初期方法論設計段階であり、検証済みの標準や実装を提供するものではありません。ライセンスは未確定です。
