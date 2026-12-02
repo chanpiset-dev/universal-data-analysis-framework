@@ -1,11 +1,11 @@
-# Development policy
+# 開発方針
 
-- Use English for canonical documentation; translations may be added later.
-- Keep universal principles independent of particular organizations, datasets and tools.
-- Work on review branches; merge only after approval.
-- Record assumptions, decisions, unresolved issues and evidence of validation.
-- Distinguish proposed methods from verified results. Do not fabricate citations or validation evidence.
-- Use synthetic or appropriately licensed public examples; do not include confidential data.
-- Prefer concise, motivated exposition with precise mathematical definitions and explicit applicability conditions.
-- Preserve prior versions and label post-hoc changes.
-- License and contribution policy remain open decisions.
+- 正式な文書は日本語とする。専門用語は必要に応じ英語を併記する。
+- 共通原則は特定組織、データセット、技術から独立させる。
+- レビューブランチで作業し、承認後にマージする。
+- 仮定、判断、未解決事項、検証証拠を記録する。
+- 提案と検証済み結果を区別し、引用や検証結果を捏造しない。
+- 合成データまたは適切に利用許諾された公開データを用い、機密データを含めない。
+- 動機付けと簡潔な説明、厳密な数学的定義、適用条件を重視する。
+- 旧版を保持し、事後変更を明示する。
+- ライセンスと外部貢献方針は未確定とする。
