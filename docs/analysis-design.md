@@ -69,8 +69,10 @@ $$
 意思決定の一例として、実行可能な選択肢集合 $\mathcal U$、状態 $\omega$、効用 $u(a,\omega)$、状態の確率分布 $F$ が与えられ、期待値が有限で最大値が達成される場合、
 
 $$
-a^\star\in\operatorname*{arg\,max}_{a\in\mathcal U}
-\mathbb E_F[u(a,\omega)].
+a^\star\in\mathcal U,\qquad
+\mathbb E_F[u(a^\star,\omega)]
+=
+\max_{a\in\mathcal U}\mathbb E_F[u(a,\omega)].
 $$
 
 これは期待効用による一例であり、全ての判断を単一効用に還元しない。効用や分布が不明な場合は感度分析、多基準比較、保留を検討する。統計的有意性だけで採否を決めない。
