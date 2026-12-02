@@ -1,14 +1,14 @@
-# Development roadmap
+# 開発ロードマップ
 
-| Phase | Scope | Acceptance gate | Status |
+| フェーズ | 範囲 | 承認条件 | 状態 |
 |---|---|---|---|
-| A | Architecture and scope | Independent review; coherent lifecycle and layers; approval | Draft |
-| B | Foundations | Precise definitions, assumptions, worked counterexamples and verified references | Planned |
-| C | Lifecycle specification | Inputs, outputs, methods, exit criteria and iteration rules for each phase | Planned |
-| D | Methods | Selection rules, limitations, mathematical definitions and validation examples | Planned |
-| E | Specialized modules | Forecasting first; then experimentation, diagnosis and monitoring | Planned |
-| F | Toolkit | Reusable design, metric, validation and decision templates | Planned |
-| G | Case studies | Synthetic cases across distinct domains; demonstrate transferability | Planned |
-| H | Final audit | Independent mathematical, pedagogical and practical review; unresolved issues documented | Planned |
+| A | 基本設計・適用範囲 | 独立レビュー、ライフサイクルと層の整合性、承認 | 詳細設計案 |
+| B | 数学・統計的基礎 | 厳密な定義、仮定、反例、検証済み参考文献 | 未着手 |
+| C | ライフサイクル詳細 | 各段階の入出力、方法、完了条件、反復規則 | 未着手 |
+| D | 分析手法 | 選択規則、限界、数学的定義、検証例 | 未着手 |
+| E | 専門モジュール | 予測評価を先行し、実験、診断、監視へ展開 | 未着手 |
+| F | 実務ツール | 再利用可能な設計書、指標辞書、検証・判断テンプレート | 未着手 |
+| G | ケーススタディ | 異分野の合成事例で汎用性を確認 | 未着手 |
+| H | 最終監査 | 数学・教育・実務面の独立レビューと残課題の明示 | 未着手 |
 
-No phase is accepted merely because its files exist. Review and approval precede merging. No code implementation or deployment is included in Phase A.
+ファイルの存在だけで完了とはしない。レビューと承認をマージの前提とする。Phase Aにコード実装・デプロイは含めない。
