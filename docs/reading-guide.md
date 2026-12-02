@@ -1,0 +1,12 @@
+# 読書ガイド（暫定版）
+
+入口：[README](../README.md)。[全体構成](architecture.md) → [分析設計](analysis-design.md) → 数学的基礎の順を推奨する。実務利用では分析設計から必要な基礎章へ戻る。事例起点のルートはPhase Gで整備する。
+
+| 順序 | 章 | 役割 |
+|---|---|---|
+| 1 | [B01](foundations/B01.md) | 単位と測定 |
+| 2 | [B02](foundations/B02.md) | 有限データの記述 |
+| 3 | [B03](foundations/B03.md) | 確率と不確実性 |
+| 4 | [B04](foundations/B04.md) | 観測の偏り |
+
+B05以降は未作成。開発管理資料：[ロードマップ](roadmap.md)、[基礎設計](foundations/plan.md)、[補遺](foundations/addendum.md)。各フェーズで更新する。
