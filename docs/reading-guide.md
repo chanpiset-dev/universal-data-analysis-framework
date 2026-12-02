@@ -9,4 +9,8 @@
 | 3 | [B03](foundations/B03.md) | 確率と不確実性 |
 | 4 | [B04](foundations/B04.md) | 観測の偏り |
 
-B05以降は未作成。開発管理資料：[ロードマップ](roadmap.md)、[基礎設計](foundations/plan.md)、[補遺](foundations/addendum.md)。各フェーズで更新する。
+| 5 | [B05](foundations/B05.md) | 対象と識別 |
+| 6 | [B06](foundations/B06.md) | 比較と集計 |
+| 7 | [B07](foundations/B07.md) | 分解と多変量構造 |
+
+B08以降は未作成。開発管理資料：[ロードマップ](roadmap.md)、[基礎設計](foundations/plan.md)、[補遺](foundations/addendum.md)。各フェーズで更新する。
