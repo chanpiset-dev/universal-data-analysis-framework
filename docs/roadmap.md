@@ -3,7 +3,7 @@
 | フェーズ | 範囲 | 承認条件 | 状態 |
 |---|---|---|---|
 | A | 基本設計・分析設計論の骨格 | 6層と9段階の整合性、レビュー指摘の追跡、再レビュー、承認 | v0.5.1 基準版承認（表示・独立確認は未検証） |
-| B | 数学・統計的基礎 | 厳密な定義、仮定、反例、検証済み参考文献 | [詳細設計 v0.2](foundations/plan.md) 条件付き承認・B1 Revision 3・条件付き承認（文献・描画・図・独立レビュー保留）・B2 Revision 2 条件付き承認（B2-R10–R13修正済み・再確認待ち、R14保留）・B3 Revision 2 条件付き承認（B4着手のみ、B3-R13–R16部分修正、R17–R18保留、B4 Revision 2 条件付き承認（B5着手のみ、B4-R15–R19修正・部分対応、R20保留）、B5 B14 Revision 2条件付き承認（横断監査着手のみ、R10–R14保留）、全14章原稿完成、[Audit 1](reviews/phase-b-audit-1.md) 完了（47命題、39 Pass・8 Conditional、A1-01–12未修正）、[Audit 2](reviews/phase-b-audit-2.md) 完了（A2-01–14未修正、Audit 3着手のみ条件付き承認）、[Audit 3](reviews/phase-b-audit-3.md) 完了（A3-01–12未修正、Audit 4着手のみ条件付き承認）、[Audit 4](reviews/phase-b-audit-4.md) 完了（A4-01–13、修正・後続引継ぎ待ち、Audit 5着手のみ条件付き承認）、[Audit 5](reviews/phase-b-audit-5.md) 完了（A5-01–12未修正、Audit 6着手のみ条件付き承認）、[Audit 6](reviews/phase-b-audit-6.md) 完了（全6監査完了、71件の監査要求・重複含む、[R0統合修正台帳](foundations/integrated-revision-ledger.md) 作成済み（71監査ID全対応・23修正単位、旧指摘再確認と監査誤記訂正は未完了）、R1着手待ち、最終承認不可）） |
+| B | 数学・統計的基礎 | 厳密な定義、仮定、反例、検証済み参考文献 | [詳細設計 v0.2](foundations/plan.md) 条件付き承認・B1 Revision 3・条件付き承認（文献・描画・図・独立レビュー保留）・B2 Revision 2 条件付き承認（B2-R10–R13修正済み・再確認待ち、R14保留）・B3 Revision 2 条件付き承認（B4着手のみ、B3-R13–R16部分修正、R17–R18保留、B4 Revision 2 条件付き承認（B5着手のみ、B4-R15–R19修正・部分対応、R20保留）、B5 B14 Revision 2条件付き承認（横断監査着手のみ、R10–R14保留）、全14章原稿完成、[Audit 1](reviews/phase-b-audit-1.md) 完了（47命題、39 Pass・8 Conditional、A1-01–12未修正）、[Audit 2](reviews/phase-b-audit-2.md) 完了（A2-01–14未修正、Audit 3着手のみ条件付き承認）、[Audit 3](reviews/phase-b-audit-3.md) 完了（A3-01–12未修正、Audit 4着手のみ条件付き承認）、[Audit 4](reviews/phase-b-audit-4.md) 完了（A4-01–13、修正・後続引継ぎ待ち、Audit 5着手のみ条件付き承認）、[Audit 5](reviews/phase-b-audit-5.md) 完了（A5-01–12未修正、Audit 6着手のみ条件付き承認）、[Audit 6](reviews/phase-b-audit-6.md) 完了（全6監査完了、71件の監査要求・重複含む、[R0統合修正台帳](foundations/integrated-revision-ledger.md) 作成済み（71監査ID全対応・23修正単位、旧指摘再確認と監査誤記訂正は未完了）、実践重視へ転換・B-fast1着手待ち、最終承認不可）） |
 | C | 分析設計論・ライフサイクル詳細 | 構成要素の整合条件、各段階の入出力、方法、完了条件、反復規則 | 未着手 |
 | D | 分析手法 | 選択規則、限界、数学的定義、可視化、検証例 | 未着手 |
 | E | 専門モジュール | 予測評価を先行し、実験、診断、最適化、監視へ展開 | 未着手 |
@@ -20,3 +20,7 @@ Phase Hの品質監査・全体完成後に作成する。HTML形式を第一候
 READMEを入口とし、全体構成図、章間依存図、目的別読書ルート（体系学習・実務利用・事例起点）、各章の前提・前後・関連章へのリンクを整備する。開発管理文書と学習本文を区別する。各フェーズで索引を更新し、Phase Hでリンク・順序・依存・到達性を監査する。最終ディレクトリ構成は全体設計に合わせて確定する。
 
 読書ガイドの[暫定版](reading-guide.md)を作成済み。
+
+
+## 実践重視への転換
+[新方針](practice-first-policy.md)を優先する。B-fast1重大修正→B-fast2再確認→C着手判定。Phase B最終承認とは分離する。C–Gを縦断的に反復し、予測評価を先行する。
