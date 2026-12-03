@@ -46,3 +46,6 @@ Audit 1 A1-10の元列非比例という記述は誤り（例の列は比例）�
 - [Batch b3-v0.2](../reviews/batch-b3-v0.2.md)
 - [Batch b4-v0.2](../reviews/batch-b4-v0.2.md)
 - [Batch b5-v0.2](../reviews/batch-b5-v0.2.md)
+
+## 実践重視への転換
+[新方針](../practice-first-policy.md)に従いB-fast1/B-fast2へ再配分する。全原IDと未検証状態を保持。個別移管は受入条件と証拠を記録するまで完了扱いしない。
