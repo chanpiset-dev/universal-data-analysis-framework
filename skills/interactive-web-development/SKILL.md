@@ -8,6 +8,9 @@ description: Web教材。汎用データ分析の該当工程を実行する際�
 ## 入力
 教材原稿、公開可能な集約値
 
+## 他形式との使い分け
+計算結果とコードを同じHTMLに埋め込む用途は [Quarto Skill](../quarto-computational-notebook/SKILL.md)。ブラウザ内コード実行はQuarto Liveなどの任意追加機能であり、通常の静的Quartoと混同しない。独自Web教材は操作型可視化・ナビゲーションを主目的とする。
+
 ## 依存関係
 educational-exposition
 
