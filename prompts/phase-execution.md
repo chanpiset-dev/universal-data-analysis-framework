@@ -15,9 +15,10 @@
 | 判断 | interpretation-and-decision | question-evidence-matrix |
 | 統合 | integrated-analysis-notebook | analysis-notebook |
 | 教材 | educational-exposition | 読者向け原稿 |
+| Quarto（任意） | quarto-computational-notebook | .qmd、実行済みHTML/PDF、検証ログ |
 | Web | interactive-web-development | interactive-web-spec、実装 |
 | 公開 | deployment-and-acceptance | validation-report、公開記録 |
 
-各Skillは上記ディレクトリのSKILL.mdを読む。テンプレートはtemplates配下の同名.md。EDAとモデルは目的に応じ選択。教材・Web・公開は任意であり公開には明示許可が必要。
+各Skillは上記ディレクトリのSKILL.mdを読む。テンプレートはtemplates配下の同名.md。EDAとモデルは目的に応じ選択。教材・Quarto・Web・公開は任意であり公開には明示許可が必要。
 
 実行前に対象・指標・比較・前提を固定し、実行後に観察・考察・限界・回答を更新する。図表と本文は同じ集約結果を使用する。変更ファイル、実行ログ、Commit、残存課題を台帳へ記録する。
