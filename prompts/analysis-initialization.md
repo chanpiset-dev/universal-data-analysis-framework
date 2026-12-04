@@ -1,0 +1,2 @@
+# 案件初期化
+master-promptの案件設定を確認し、analysis-orchestrator、problem-definition、data-understandingに従う。analysis-plan、data-dictionary、question-evidence-matrix、progress-ledgerを作成する。データ未提供時は計画と未確認項目までに限定する。観測単位、母集団、問い、判断基準、公開範囲、保存先を定義する。
