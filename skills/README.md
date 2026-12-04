@@ -1,5 +1,7 @@
-# UDAF Skills v0.1
+# UDAF Skills / Prompts / Templates v0.3
 
-汎用分析方法論をAIの実行手順に変換する初版。analysis-orchestratorから開始し、必要な工程のSKILL.mdを読む。正式文書は日本語。特定のAI製品への自動登録は未実施であり、リポジトリ内の指示文として利用する。
+## 利用方法
+[Master Prompt](../prompts/master-prompt.md) に案件設定を入力し、[工程別対応表](../prompts/phase-execution.md) から必要な11 Skillを選択する。[共通品質規約](quality-contract.md) を全工程で参照する。成果物は [templates](../templates/) の7形式を使用する。再開時は [Recovery Prompt](../prompts/recovery-prompt.md) を使用する。
 
-分析設計→データ理解→EDA→統計・モデル→検証→解釈→統合ノート→必要に応じ教材化・Web・公開。工程は案件に応じて省略可能。UC09は設計の参考であり、固有データ・数値は含めない。
+## 状態
+11 Skill、7 Prompt、7 Templateを整備。工程別対応表と現行Skillの責務を設計時に照合した。実案件による実行試験、全リンクの再取得検査、UDAF詳細方法論との全章照合、AI製品への自動登録は未実施。日本語を正式文書とし、原本・個別情報は非公開を既定とする。教材化・公開は任意。
