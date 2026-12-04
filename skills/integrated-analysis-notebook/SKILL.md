@@ -18,7 +18,7 @@ interpretation-and-decision
 共通規約 [quality-contract](../quality-contract.md) に従う。定義、仮定、対象、単位、証拠を省略しない。
 
 ## 出力
-Markdown・figures・scripts・台帳
+Markdown・figures・scripts・台帳。実行可能な計算付きレポートも必要な場合は [quarto-computational-notebook](../quarto-computational-notebook/SKILL.md) を選択する。既存の集約値と実行済み結果は区別する。
 
 ## エラー・情報不足
 リンク切れ、数値差、未格納を検出したら修正または明示。手作業再構成は生成元と差異を記録。
