@@ -1,0 +1,83 @@
+---
+title: "分析レポート（合成データの実行例）"
+subtitle: "UDAF / Quarto computational notebook"
+lang: ja
+format:
+  html:
+    toc: true
+    code-fold: show
+    code-tools: true
+    embed-resources: false
+execute:
+  echo: true
+  warning: false
+  message: false
+jupyter: python3
+---
+
+# 目的と実行上の注意
+
+このファイルは**架空のデータ**で処理を試すためのテンプレートです。実案件の推定結果ではありません。Quartoは`quarto render`でPythonを実行し、**その時点の結果をHTMLに埋め込みます**。ブラウザ上でコードを直接実行する機能は含みません。
+
+# データ・評価方法
+
+ここでは説明用の架空系列について、2つの予測値の平均絶対誤差（MAE）を比較します。対象は各時点36個、各点等重みとします。
+
+$$
+\mathrm{MAE}(\hat y)=\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat y_i|,\qquad n>0.
+$$
+
+```{python}
+#| label: setup-data
+import math
+import random
+import statistics
+from IPython.display import Markdown, display
+
+rng = random.Random(42)
+n = 36
+actual = [100 + 12 * math.sin(i / 4) + rng.gauss(0, 3) for i in range(n)]
+baseline = [y + rng.gauss(5, 8) for y in actual]
+improved = [y + rng.gauss(2, 4) for y in actual]
+
+def mae(y, pred):
+    assert len(y) == len(pred) and len(y) > 0
+    return statistics.mean(abs(a - b) for a, b in zip(y, pred))
+
+baseline_mae = mae(actual, baseline)
+improved_mae = mae(actual, improved)
+display(Markdown(
+    f"| 指標（架空例） | 値 |\n|---|---:|\n"
+    f"| 既存モデルMAE | {baseline_mae:.2f} |\n"
+    f"| 改善モデルMAE | {improved_mae:.2f} |\n"
+    f"| MAE差（既存−改善） | {baseline_mae-improved_mae:.2f} |"
+))
+```
+
+# 実行結果の可視化
+
+```{python}
+#| label: fig-forecast
+#| fig-cap: "架空データの実績と二つの予測値"
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(9, 3.5))
+ax.plot(actual, label="Actual")
+ax.plot(baseline, label="Baseline", alpha=0.8)
+ax.plot(improved, label="Improved", alpha=0.8)
+ax.set(xlabel="Time index", ylabel="Synthetic quantity")
+ax.legend()
+plt.show()
+```
+
+# 観察・考察・限界
+
+- **観察**：上に表示されたMAEの比較は、この合成サンプルに限定される。
+- **考察**：モデル間比較では誤差の定義・評価母集団・分割を統一する。
+- **限界**：この例は乱数で生成した架空データであり、実務上の改善効果を示さない。
+
+# 再現手順
+
+- QuartoとPython 3、Jupyterカーネル、matplotlib、IPythonを利用可能にする。
+- `quarto render templates/quarto-analysis.qmd --to html` を実行する。
+- 実データの識別子、依存バージョン、実行ログ、照合結果は別途検証記録に残す。
